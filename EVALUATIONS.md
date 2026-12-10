@@ -5,6 +5,35 @@
 - **수요 없음**: 지금 쓸 일이 없음. 재검토 조건이 생기면 다시 본다.
 - **보류**: 쓸모는 있으나 비용·위험·성숙도 때문에 미룸.
 
+## 2026-12-10
+
+외부 "GitHub 주간 트렌딩"(12/9 06:00 KST 기준, 1–11위·15위) 목록 검토. README·GitHub API 메타데이터·릴리스 기준, `awesome-design-md`·`last30days-skill`은 shallow clone, 일부는 설정 파일·문서까지 확인. 설치·실행은 안 함. 판단 기준 환경: Windows 호스트 Ryzen 5 5500GT(내장 Radeon, NVIDIA 없음)·RAM 15GB, WSL Ubuntu 24.04(glibc 2.39, RAM 7GB).
+
+| 저장소 | 결정 | 이유 | 재검토 조건 |
+|---|---|---|---|
+| [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 보류 (UI 작업 때 참고) | 사이트별 디자인 토큰·규칙을 정리한 `DESIGN.md` 모음(★~138k). 설치할 것 없이 파일 하나를 프로젝트에 복사해 씀. 저장소는 MIT이지만 2026-12-03 추가된 50개(`dd50aa8`, #482)는 front matter에 `license: "getdesign.md License"` 줄이 있음(확인: 정확히 50개). 이 라이선스는 개인·사내·상업·고객 프로젝트 사용과 수정은 허용하지만 재판매·재배포, 공개 저장소에 다시 게시, ML 학습, `analyzedBy`·`source`·`license` 줄 삭제(공유본), 브랜드를 혼동될 만큼 흉내 낸 제품은 금지. §3(공개 저장소 재게시 금지)와 §4(공개 저장소 커밋 시 줄 유지)가 서로 어긋나 공개 저장소엔 아예 넣지 않는 쪽이 안전. README 링크는 전부 getdesign.md(유료 Pro 유도)로 감 | 웹 UI 작업 시작 시. 그 프로젝트에만 복사하고 먼저 `license:` 줄 확인. getdesign.md 라이선스 파일은 공개 저장소(이 저장소 포함)에 커밋하지 않음. 특정 브랜드 모방 금지 |
+| [anthropics/formal-math](https://github.com/anthropics/formal-math) | 수요 없음 | Anthropic이 공개한 Lean 4 형식화 모음(Apache-2.0). 프로젝트 6개(ζ 영점, 3SUM/APSP, ETH 반박, VP≠VNP, 격자, 불변 부분공간 문제). 도구가 아니라 연구 결과물. 증명 자체는 Lean이 기계 검증하지만, `Challenge.lean` 명제가 논문 주장과 일치하는지는 전문가 검토 영역이라 "결과는 Anthropic 측 주장"으로 봄. 폴더마다 Lean·Mathlib 버전이 달라 빌드 시 툴체인·Mathlib cache 수 GB씩 | Lean·형식 검증 작업이 생길 때. 폴더별 `lake exe cache get` → `lake build` |
+| [p-e-w/heretic](https://github.com/p-e-w/heretic) | 수요 없음 (업무 사용 비권장) | open-weight 모델의 거부(안전 정렬)를 학습 없이 제거하는 도구(AGPL-3.0). 2026-11-28 저자가 저장소 보관(#601 "Farewell"), 후임 지정 없음 — 보안 수정·유지보수 없음. GPU 필요한데 이 PC엔 NVIDIA 없음 | 없음 |
+| [jesdga95/basalt](https://github.com/jesdga95/basalt) | 해당 없음 | 로컬 LLM 추론 엔진(MIT, 2026-10 생성). NVIDIA Blackwell(sm_120/121, RTX 50·DGX Spark) + CUDA 13 전용. 이 PC는 AMD 내장 GPU | Blackwell GPU 장비가 생길 때. 릴리스 archive를 버전 고정해서 받음 |
+| [stablyai/orca](https://github.com/stablyai/orca) | 수요 없음 (유지) | 2026-10-21 검토 후 모바일·원격 실행 추가, 릴리스 하루 여러 개(v1.4.302). README가 익명 사용 통계 수집을 명시(opt-out 방법은 붙여넣은 목록 기준: Settings → Privacy 또는 `ORCA_TELEMETRY_DISABLED=1`, 문서 미확인). 판단 그대로 | 2026-10-21 항목과 같음. 시험 시 통계부터 끔 |
+| [andrewyng/openworker](https://github.com/andrewyng/openworker) | 수요 없음 | 업무용 agent 데스크톱 앱(open beta) + TS harness SDK `@openworkerai/harness-sdk`(MIT, npm 0.1.0-beta.6, 2026-11 첫 배포). Windows 빌드는 코드 서명 안 됨(SmartScreen 경고). 모델은 자기 API key 또는 Ollama — Anthropic key는 구독과 별도 과금. Claude Code·Claude 앱·예약 작업과 기능 겹침 | 자체 agent 앱을 만들 때 Claude Agent SDK와 비교. SDK는 정식 버전 후 |
+| [magnitudedev/magnitude](https://github.com/magnitudedev/magnitude) | 수요 없음 | MoE 모델을 GPU·RAM·SSD에 나눠 올리는 로컬 추론 엔진(Apache-2.0). AMD·CPU도 지원해 이 PC에서 돌긴 하지만 RAM 15GB·내장 GPU로는 느리고 Claude 대체 품질 아님. 2026-12-06~09에 0.3.19→0.3.24 여섯 번 릴리스, 0.3.21·0.3.22는 앱 내 업데이트 실패(README 공지). 설치는 magnitude.dev 리다이렉트 또는 `curl \| sh` | 오프라인·로컬 모델 수요가 생길 때. GitHub Releases에서 특정 버전 고정해 받음 |
+| [bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) | 해당 없음 | 노드 운영 안 함. 참고로 32.1(10-28), 31.3·30.5(11-20) 릴리스 존재 확인 | 노드를 운영하게 되면 그 버전 이상인지 확인 |
+| [jundot/omlx](https://github.com/jundot/omlx) | 해당 없음 | Apple Silicon·macOS 15+ 전용 MLX 추론 서버(Apache-2.0) | Mac 장비가 생길 때 |
+| [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | 보류 (유지, 트렌드 조사 1순위 후보) | 2026-11-19 검토(v4.3.2) 후 v4.9.0(12-02)까지 소스 추가: Techmeme, DripStack(opt-in), News RSS(Google News·Bing News RSS). News RSS는 first-run setup이 `npx -y @mvanhorn/printing-press-library@0.1.27`로 `news-rss-pp-cli`를 깔면 항상 켜져 검색어가 Google·Bing으로 나감. `EXCLUDE_SOURCES=news_rss`로 끌 수 있음(코드 확인). SKILL.md 31KB로 context 부담 그대로 | 2026-11-19 항목과 같음. 도입 시 `.env`에 `EXCLUDE_SOURCES=news_rss` 등 외부로 나가는 소스부터 정리 |
+| [kunkundi/crossdesk](https://github.com/kunkundi/crossdesk) | 수요 없음 | 원격 데스크톱(GPL-3.0) + agent가 원격 PC를 조작하는 MCP(Codex·DSH만). 기본값이 위험: ID 모드는 외부 신호 서버(crossdesk.cn) 사용, 기본 "ID and direct IP"에서 모든 로컬 인터페이스에 포트를 열고 6자 비밀번호만 요구, trusted-device 제한 기본 OFF. Settings → General → Network의 **IP direct only**가 ID 신호를 끄지만 업데이트 확인 등은 계속 외부로 나감(가이드: "not a network firewall"). README에 제3자 Claude API 중계 서비스 광고 있음 — 무관, 쓰지 않음 | 원격 데스크톱이 필요할 때 기존 RDP·VPN 조합과 비교. 쓸 경우 IP direct only + trusted devices ON + VPN 안에서만 |
+| [Infisical/infisical](https://github.com/Infisical/infisical) | 보류 | secret 관리 플랫폼(MIT, 단 `ee/` 디렉터리는 상용 라이선스). Agent Vault는 agent 요청을 proxy가 받아 실제 자격 증명을 붙여 보내 agent가 secret을 볼 수 없게 함(Claude Code 가이드 있음). 셀프호스팅은 `docker compose`(WSL docker 있음). 사용 통계는 `TELEMETRY_ENABLED` 기본값 `true`(PostHog)이고 `.env.example`엔 없어 직접 추가해야 함(코드 확인). Agent Vault 요금 미확인. 1인 로컬 개발엔 과함 | agent가 실제 API key를 써서 무인 실행하거나 팀과 secret을 공유해야 할 때. `.env`에 `TELEMETRY_ENABLED=false` 추가 후 시험, 요금은 infisical.com/pricing 확인 |
+
+12–14위는 목록에 없어 검토하지 않았다.
+
+## 2026-11-25
+
+v2.1.0 (`9796bee`) shallow clone 후 README·INSTALL·SECURITY.md·plugin manifest·installer·`engine/` 기준 검토. 설치·실행은 안 함.
+
+| 저장소 | 결정 | 이유 | 재검토 조건 |
+|---|---|---|---|
+| [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | 수요 없음 | bug bounty·외부 red-team용 skill 84개 + slash command 15개 + `cbh` CLI·자율 `/hunt` engine(코드 MIT, 문서 CC-BY 4.0, ★~21k, 2026-05 생성). 승인된 대상 전용을 명시하고, scope는 engine 코드에서 default-deny로 강제. 내 작업은 자기 서비스 개발이지 타 자산 점검이 아님. 단점: (1) skill description 합계 ~50KB(~12k token)가 매 세션 skill 목록에 올라가고, SKILL.md 평균 ~20KB(최대 94KB). (2) "Skills auto-load by topic"이라 `hunt-cors`·`hunt-csrf`·`hunt-file-upload` 등이 웹 개발 중 CORS·CSRF·업로드 질문에도 발동해 공격 관점 지침이 섞임. (3) `install.sh`는 `~/.claude/skills`·`commands`에 복사하고 `.bashrc`/`.zshrc`에 `source` 줄 추가(`--no-shell`로 끔). plugin 설치 시엔 HackerOne MCP(python3)가 함께 등록됨. (4) `engine/agent.py`가 `claude -p --permission-mode bypassPermissions`로 무인 실행, 모델 `claude-sonnet-4-6` 하드코딩. (5) 하루 단위 잦은 변경. 자기 코드 감사는 `cloudflare/security-audit-skill`(2026-10-26 보류)·내장 `security-review`가 더 맞음 | 승인된 bug bounty·pentest 참여, 또는 자기 서비스 외부 공격면 점검이 필요할 때. 전체 설치 대신 그 작업 디렉터리 `.claude/skills/`에 필요한 `hunt-*` 몇 개만 복사. 전역 설치나 `/autopilot`·`cbh` engine은 쓰지 않음 |
+
 ## 2026-11-20
 
 `modern-web-guidance-src` main(`949129f`) shallow clone + npm 메타데이터 기준 검토. 설치·실행은 안 함.

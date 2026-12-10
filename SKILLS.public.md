@@ -39,7 +39,7 @@
 |---|---|---|---|---|
 | `superpowers` | `superpowers-dev` (github `obra/superpowers`) | 활성 | brainstorming, writing-plans, executing-plans, test-driven-development, systematic-debugging, verification-before-completion, requesting-code-review, receiving-code-review, subagent-driven-development, dispatching-parallel-agents, using-git-worktrees, finishing-a-development-branch, writing-skills, diagnosing-superpowers, using-superpowers | 세션 시작 시 자동 로드되는 프로세스 skill 모음 |
 | `playwright` | `claude-plugins-official` | 활성 | (skill 없음) | 브라우저 자동화 MCP 도구만 제공 |
-| `superpowers` | `claude-plugins-official` | 비활성 | (위와 동일) | `superpowers-dev` 쪽으로 대체됨. 단 비활성 쪽이 7.0.0으로 활성 dev(6.4.1)보다 높음 |
+| `superpowers` | `claude-plugins-official` | 비활성 | (위와 동일) | `superpowers-dev` 쪽으로 대체됨. 두 쪽 모두 7.0.2 |
 | `frontend-design` | `claude-plugins-official` | 비활성 | frontend-design | |
 | `mcp-server-dev` | `claude-plugins-official` | 비활성 | build-mcp-app, build-mcp-server, build-mcpb | |
 
