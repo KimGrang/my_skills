@@ -5,3 +5,18 @@
 - [`SKILLS.public.md`](SKILLS.public.md) — 설치된 skill/plugin 인벤토리
 - [`EVALUATIONS.md`](EVALUATIONS.md) — 도입 검토했지만 설치하지 않은 후보와 재검토 조건
 - [`skills/`](skills/) — 직접 작성한 skill (`hail-mary-rocky`, `hwp`). `~/.claude/skills/`에 복사해 사용
+- [`claude-config/`](claude-config/) — 공유용 Claude Code 설정 (`CLAUDE.md`, `settings.json`, `statusline.sh`, `agents/`)
+
+## 다른 컴퓨터에 설정 적용
+
+```bash
+git clone https://github.com/KimGrang/my_skills.git
+my_skills/claude-config/install.sh --dry-run   # 바뀔 내용 미리 보기
+my_skills/claude-config/install.sh
+```
+
+- `CLAUDE.md`, `statusline.sh`, `agents/`, `skills/`는 `~/.claude`에 symlink로 연결. 이후 `git pull`만 하면 반영됨. symlink를 못 만드는 환경(Windows Git Bash 등)에서는 복사하므로 pull 후 다시 실행.
+- `settings.json`은 덮어쓰지 않고 키 단위로 병합(레포 값 우선). `autoMode`, 권한 allowlist 같은 머신 전용 키는 유지됨. 저장소에는 `autoMode`를 넣지 않음.
+- 교체되는 기존 파일은 `<이름>.bak-<시각>`으로 백업.
+- 외부 skill은 재배포하지 않으므로 [`SKILLS.public.md`](SKILLS.public.md)의 출처에서 따로 설치. plugin은 Claude Code `/plugin`에서 설치 여부 확인.
+- `python3` 필요 (설정 병합, status line).
