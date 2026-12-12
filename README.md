@@ -4,7 +4,7 @@
 
 - [`SKILLS.public.md`](SKILLS.public.md) — 설치된 skill/plugin 인벤토리
 - [`EVALUATIONS.md`](EVALUATIONS.md) — 도입 검토했지만 설치하지 않은 후보와 재검토 조건
-- [`skills/`](skills/) — 직접 작성한 skill (`hail-mary-rocky`, `hwp`). `~/.claude/skills/`에 복사해 사용
+- [`skills/`](skills/) — 직접 작성한 skill (`hail-mary-rocky`, `hwp`, `harness-calibration`). `claude-config/install.sh`가 `~/.claude/skills/`에 연결
 - [`claude-config/`](claude-config/) — 공유용 Claude Code 설정 (`CLAUDE.md`, `settings.json`, `statusline.sh`, `agents/`)
 
 ## 다른 컴퓨터에 설정 적용
@@ -20,3 +20,7 @@ my_skills/claude-config/install.sh
 - 교체되는 기존 파일은 `<이름>.bak-<시각>`으로 백업.
 - 외부 skill은 재배포하지 않으므로 [`SKILLS.public.md`](SKILLS.public.md)의 출처에서 따로 설치. plugin은 Claude Code `/plugin`에서 설치 여부 확인.
 - `python3` 필요 (설정 병합, status line).
+
+## 다른 환경에서 같은 최적화 진행
+
+설치 후 Claude Code에 "하네스 최적화해줘" 또는 `/harness-calibration`. 점검(강조어·강제 프로세스·단계별 리뷰 등) → 보고·선택 → 백업 후 적용 → A/B 측정 → `claude-config/` 동기화 순으로 진행. 기준 결과는 [`skills/harness-calibration/references/known-findings.md`](skills/harness-calibration/references/known-findings.md).

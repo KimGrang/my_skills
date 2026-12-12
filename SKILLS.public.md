@@ -11,6 +11,7 @@
 | skill | 형태 | 호출 | 용도 |
 |---|---|---|---|
 | `hail-mary-rocky` | 직접 설치 | 자동 (`CLAUDE.md`로 세션마다 켬) | 압축된 Rocky 말투 |
+| `harness-calibration` | 직접 작성 (`claude-config/install.sh`로 연결) | 자동 | 하네스(CLAUDE.md·설정·skill·plugin hook) 과잉 구조 점검·보정·A/B 측정 |
 | `eli5` | 공용 에이전트 skill 디렉터리에 대한 symlink | 자동 | 대상 수준에 맞춘 설명. 켜지면 Rocky 말투는 그 답변에서 꺼짐 |
 | `archify` | 공용 에이전트 skill 디렉터리에 대한 symlink | 자동 | 아키텍처·시퀀스·상태 다이어그램을 HTML로 생성 |
 | `hwp` | 직접 설치 | 자동 | HWP/HWPX 파싱·변환 (kordoc) |
@@ -27,7 +28,7 @@
 | `prototype` | 직접 설치 (`npx skills`) | 자동 | 설계 질문에 답할 일회용 prototype |
 | `wait-what` | 직접 설치 (`npx skills`) | 수동 | 직전 설명 되짚기 (수동이라 `eli5`와 trigger 안 겹침) |
 
-직접 작성한 skill(`hail-mary-rocky`, `hwp`)의 원본은 이 저장소 [`skills/`](skills/)에 있음. 외부 저장소에서 설치한 skill은 재배포하지 않고 출처만 기록.
+직접 작성한 skill(`hail-mary-rocky`, `hwp`, `harness-calibration`)의 원본은 이 저장소 [`skills/`](skills/)에 있음. 외부 저장소에서 설치한 skill은 재배포하지 않고 출처만 기록.
 
 `~/.claude/skills/` 안의 `synced/`는 `SKILL.md`가 없는 동기화용 폴더라 skill로 세지 않음.
 
