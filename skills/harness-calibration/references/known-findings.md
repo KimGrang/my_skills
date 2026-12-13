@@ -1,6 +1,6 @@
-# Known findings: superpowers 7.0.2 and 6.4.2 (superpowers-dev marketplace)
+# Known findings: superpowers 6.4.2, 7.0.2 and 7.1.0 (superpowers-dev marketplace)
 
-Audited 7.0.2 on 2026-12-12 and 6.4.2 on 2026-12-13, both on Opus 5.5. Both versions carry the same four findings below (same hook text, `<HARD-GATE>` in brainstorming, "Iron Law" sections, per-task plus final review), so the same override applies. Re-check if the installed version is neither.
+Audited 7.0.2 on 2026-12-12, and 6.4.2 and 7.1.0 on 2026-12-13, all on Opus 5.5. All three carry the same four findings below (same hook text, `<HARD-GATE>` in brainstorming, "Iron Law" sections, per-task plus final review), so the same override applies. 7.1.0 softens the gate ("the change itself when you showed it whole, the short design doc for a small change") but it is still a gate. Re-check if the installed version is none of these.
 
 | Where | Finding | Override in `claude-config/CLAUDE.md` |
 |---|---|---|

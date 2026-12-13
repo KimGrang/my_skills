@@ -22,7 +22,7 @@
 | `writing-for-agents` | 직접 설치 (`npx skills`) | 자동 | skill·`CLAUDE.md` 작성 가이드 |
 | `handoff` | 직접 설치 (`npx skills`) | 수동 (`/handoff`) | 대화를 다음 에이전트용 인수인계 문서로 요약 |
 | `codebase-design` | 직접 설치 (`npx skills`) | 자동 | deep module 설계 어휘 (interface·seam) |
-| `improve-codebase-architecture` | 직접 설치 (`npx skills`) | 수동 | 코드베이스에서 deepening 후보 찾기 |
+| `improve-codebase-architecture` | 직접 설치 (`npx skills`) | 수동 | 코드베이스에서 deepening 후보 찾기. skills.sh의 Snyk 검사가 CRITICAL로 표시(E004: HTML 보고서의 Mermaid `securityLevel: "loose"`, 점수 0.30 / W011: `git log` 읽기, 점수 0.10). 수동 호출 전용이라 유지 |
 | `grill-with-docs` | 직접 설치 (`npx skills`) | 수동 | 캐묻기 + 용어집·ADR 기록 |
 | `pr` | 직접 설치 (`npx skills`) | 자동 | PR 본문 작성 |
 | `prototype` | 직접 설치 (`npx skills`) | 자동 | 설계 질문에 답할 일회용 prototype |
@@ -40,7 +40,7 @@
 |---|---|---|---|---|
 | `superpowers` | `superpowers-dev` (github `obra/superpowers`) | 활성 | brainstorming, writing-plans, executing-plans, test-driven-development, systematic-debugging, verification-before-completion, requesting-code-review, receiving-code-review, subagent-driven-development, dispatching-parallel-agents, using-git-worktrees, finishing-a-development-branch, writing-skills, diagnosing-superpowers, using-superpowers | 세션 시작 시 자동 로드되는 프로세스 skill 모음 |
 | `playwright` | `claude-plugins-official` | 활성 | (skill 없음) | 브라우저 자동화 MCP 도구만 제공 |
-| `superpowers` | `claude-plugins-official` | 비활성 | (위와 동일) | `superpowers-dev` 쪽으로 대체됨. 두 쪽 모두 7.0.2 |
+| `superpowers` | `claude-plugins-official` | 비활성 | (위와 동일) | `superpowers-dev` 쪽으로 대체됨. 두 쪽 모두 7.0.2였고, `superpowers-dev`는 2026-12-13에 7.1.0으로 갱신 |
 | `frontend-design` | `claude-plugins-official` | 비활성 | frontend-design | |
 | `mcp-server-dev` | `claude-plugins-official` | 비활성 | build-mcp-app, build-mcp-server, build-mcpb | |
 
