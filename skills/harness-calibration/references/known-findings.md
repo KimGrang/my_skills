@@ -1,6 +1,6 @@
-# Known findings: superpowers 7.0.2 (superpowers-dev marketplace)
+# Known findings: superpowers 7.0.2 and 6.4.2 (superpowers-dev marketplace)
 
-Audited 2026-12-12 on Opus 5.5. Re-check if the installed version differs.
+Audited 7.0.2 on 2026-12-12 and 6.4.2 on 2026-12-13, both on Opus 5.5. Both versions carry the same four findings below (same hook text, `<HARD-GATE>` in brainstorming, "Iron Law" sections, per-task plus final review), so the same override applies. Re-check if the installed version is neither.
 
 | Where | Finding | Override in `claude-config/CLAUDE.md` |
 |---|---|---|

@@ -6,9 +6,12 @@
 #   (re-run after each pull).
 # - settings.json is deep-merged into the existing file (repo keys win), so
 #   machine-local keys such as autoMode or permission allowlists survive.
-# - Anything replaced is first moved to <name>.bak-<timestamp>.
+# - Anything replaced is first moved to install-backups/<timestamp>/<same path>.
+#   Backups stay out of skills/ and agents/: Claude Code would load a backed-up
+#   skill directory as a second copy of the skill.
 #
 # Usage: claude-config/install.sh [--dry-run]
+#        --dry-run also prints every settings.json key the merge would change.
 # Env:   CLAUDE_DIR (default: ~/.claude)
 
 set -euo pipefail
@@ -20,6 +23,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/.." && pwd)"
 DEST="${CLAUDE_DIR:-$HOME/.claude}"
 STAMP="$(date +%Y%m%d-%H%M%S)"
+BAK="$DEST/install-backups/$STAMP"
 
 run() { if (( DRY )); then echo "  [dry-run] $*"; else "$@"; fi; }
 
@@ -31,8 +35,10 @@ link() {
   fi
   run mkdir -p "$(dirname "$dst")"
   if [[ -e "$dst" || -L "$dst" ]]; then
-    echo "backup  $dst -> $dst.bak-$STAMP"
-    run mv "$dst" "$dst.bak-$STAMP"
+    local saved="$BAK/${dst#"$DEST"/}"
+    echo "backup  $dst -> $saved"
+    run mkdir -p "$(dirname "$saved")"
+    run mv "$dst" "$saved"
   fi
   if (( DRY )) || ln -s "$src" "$dst" 2>/dev/null; then
     echo "link    $dst -> $src"
@@ -56,32 +62,40 @@ for d in "$REPO"/skills/*/; do
   link "$d" "$DEST/skills/$(basename "$d")"
 done
 
-# settings.json: deep merge, repo wins.
-if (( DRY )); then
-  echo "  [dry-run] merge $HERE/settings.json into $DEST/settings.json"
-else
+# settings.json: deep merge, repo wins. Changed keys are printed in both modes.
+if (( ! DRY )); then
   mkdir -p "$DEST"
-  [[ -f "$DEST/settings.json" ]] && cp "$DEST/settings.json" "$DEST/settings.json.bak-$STAMP"
-  python3 -I - "$HERE/settings.json" "$DEST/settings.json" <<'PY'
+  if [[ -f "$DEST/settings.json" ]]; then
+    mkdir -p "$BAK"
+    cp "$DEST/settings.json" "$BAK/settings.json"
+    echo "backup  $DEST/settings.json -> $BAK/settings.json"
+  fi
+fi
+python3 -I - "$HERE/settings.json" "$DEST/settings.json" "$DRY" <<'PY'
 import json, os, sys
-src, dst = sys.argv[1], sys.argv[2]
+src, dst, dry = sys.argv[1], sys.argv[2], sys.argv[3] == "1"
+prefix = "  [dry-run] " if dry else ""
 
-def merge(base, over):
+def merge(base, over, path=""):
     for k, v in over.items():
+        p = f"{path}.{k}" if path else k
         if isinstance(v, dict) and isinstance(base.get(k), dict):
-            merge(base[k], v)
+            merge(base[k], v, p)
         else:
+            if k not in base or base[k] != v:
+                old = json.dumps(base[k], ensure_ascii=False) if k in base else "(unset)"
+                print(f"{prefix}set     {p}: {old} -> {json.dumps(v, ensure_ascii=False)}")
             base[k] = v
     return base
 
 local = json.load(open(dst)) if os.path.exists(dst) else {}
 merged = merge(local, json.load(open(src)))
-with open(dst, "w") as f:
-    json.dump(merged, f, indent=2, ensure_ascii=False)
-    f.write("\n")
+if not dry:
+    with open(dst, "w") as f:
+        json.dump(merged, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    print(f"merge   {dst}")
 PY
-  echo "merge   $DEST/settings.json"
-fi
 
 cat <<'MSG'
 
